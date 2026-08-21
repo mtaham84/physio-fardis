@@ -1,0 +1,35 @@
+/* ==========================================================================
+   05-components/breadcrumb.css
+   ========================================================================== */
+
+.c-breadcrumb {
+  padding-block: var(--space-4);
+}
+
+.c-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  list-style: none;
+  font-size: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+.c-breadcrumb__item:not(:last-child)::after {
+  content: "\2039"; /* RTL-correct chevron direction */
+  margin-inline-start: var(--space-2);
+  color: var(--color-border);
+}
+
+.c-breadcrumb__item a {
+  color: var(--color-text-secondary);
+}
+.c-breadcrumb__item a:hover {
+  color: var(--color-primary);
+}
+
+.c-breadcrumb__item [aria-current="page"] {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}

@@ -1,0 +1,62 @@
+/* ==========================================================================
+   06-utilities/utilities.css
+   Single-property helpers only. Loaded last in the ITCSS order so they can
+   reliably override components without !important.
+   ========================================================================== */
+
+.u-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Skip link (Phase 5) — visually hidden until keyboard-focused, then
+   pinned to the top of the viewport above everything else. Same
+   hide-offscreen technique as .u-visually-hidden rather than opacity/
+   visibility, so it never becomes accidentally reachable by mouse while
+   still being announced correctly by screen readers before focus. */
+.c-skip-link {
+  position: absolute;
+  top: -100%;
+  inset-inline-start: var(--space-3);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: top var(--duration-fast) var(--ease-standard);
+}
+
+.c-skip-link:focus {
+  top: var(--space-3);
+}
+
+.u-mt-0 { margin-top: 0; }
+.u-mb-0 { margin-bottom: 0; }
+.u-text-center { text-align: center; }
+.u-text-secondary { color: var(--color-text-secondary); }
+
+/* Scroll-triggered fade-in — .is-visible added by JS via IntersectionObserver.
+   Purposeful, not decorative: signals new content entering, nothing more. */
+.u-fade-in {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--duration-base) var(--ease-standard),
+              transform var(--duration-base) var(--ease-standard);
+}
+.u-fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

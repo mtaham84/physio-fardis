@@ -1,0 +1,11 @@
+-r base.txt
+
+psycopg[binary]>=3.1
+gunicorn>=22.0
+django-ratelimit>=4.1
+django-axes>=6.5
+
+# Optional — uncomment and set SENTRY_DSN (see .env.example) to enable
+# error monitoring (config/settings/production.py). Safe to leave
+# uninstalled: production.py only imports this if SENTRY_DSN is set.
+# sentry-sdk>=2.0

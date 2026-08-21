@@ -1,0 +1,76 @@
+/* ==========================================================================
+   05-components/hero.css
+   .c-hero block. Signature element: a self-drawing arc (.c-hero__arc) that
+   evokes "restoring range of motion" — specific to a physiotherapy brief,
+   not a generic gradient blob. One deliberate animated moment on load,
+   nothing else in the hero moves.
+   ========================================================================== */
+
+.c-hero {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+  padding-block: var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .c-hero {
+    grid-template-columns: 1.1fr 0.9fr;
+    padding-block: var(--space-16);
+  }
+}
+
+.c-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: var(--text-small);
+  margin-bottom: var(--space-3);
+}
+
+.c-hero__eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.c-hero__heading {
+  margin-bottom: var(--space-4);
+}
+
+.c-hero__subheading {
+  font-size: var(--text-h3);
+  max-width: 34ch;
+  margin-bottom: var(--space-6);
+}
+
+.c-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.c-hero__visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-primary-tint);
+  padding: var(--space-4);
+}
+
+.c-hero__visual picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.c-hero__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

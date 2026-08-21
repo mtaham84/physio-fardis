@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load seo_tags static %}
+
+{% block content %}
+
+  {% schema_local_business %}
+
+  {% include "includes/hero.html" %}
+
+  <section class="o-container o-section" id="services">
+    {% include "includes/section_header.html" with eyebrow="خدمات درمانی" heading="خدماتی که ارائه می‌دهیم" subheading="هر خدمت با توجه به شرایط شما و زیر نظر متخصص فیزیوتراپی ارائه می‌شود." center=True %}
+
+    <div class="o-grid o-grid--services">
+      {% for service in services %}
+        {% include "includes/service_card.html" %}
+      {% endfor %}
+    </div>
+
+    {# Detail panels render after the grid, not per-card, so an open panel pushes content down without breaking the card grid's row heights. #}
+    {% for service in services %}
+      {% include "includes/service_detail.html" %}
+    {% endfor %}
+  </section>
+
+  <section class="o-container o-section" id="about">
+    {% include "includes/timeline.html" %}
+
+    {% comment %}
+      Same promotional banner used on /about/ — client-supplied, framed
+      as a bordered card so it reads as content, sized to its real
+      aspect ratio (1280x722) so there's no layout shift while it loads.
+    {% endcomment %}
+    <img
+      src="{% static 'img/clinic-banner.jpg' %}"
+      alt="بنر تبلیغاتی کلینیک فیزیوتراپی مرکزی فردیس — خدمات و اطلاعات تماس"
+      width="1280" height="722"
+      loading="lazy"
+      style="width:100%; max-width:900px; margin:var(--space-8) auto 0; display:block; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--color-border);">
+  </section>
+
+  {% if gallery_images %}
+  <section class="o-container o-section" id="gallery">
+    {% include "includes/section_header.html" with eyebrow="فضای کلینیک" heading="گالری تصاویر مطب" center=True %}
+    {% include "includes/gallery.html" %}
+  </section>
+  {% endif %}
+
+  {% if videos %}
+  <section class="o-container o-section" id="video" style="max-width: 800px;">
+    {% include "includes/section_header.html" with eyebrow="آشنایی با کلینیک" heading="ویدیوی معرفی کلینیک" center=True %}
+    {% include "includes/video_block.html" %}
+  </section>
+  {% endif %}
+
+  {% if booking_links %}
+  <section class="o-container o-section" id="booking" style="max-width: 700px;">
+    {% include "includes/section_header.html" with eyebrow="اطلاعات مرکز" heading="اطلاعات و مشخصات مرکز در وبسایت های مرجع" center=True %}
+    {% include "includes/booking_links.html" %}
+  </section>
+  {% endif %}
+
+  <section class="o-container o-section" id="contact">
+    <div class="o-grid o-grid--split">
+      <div class="c-contact-card u-fade-in">
+        <h3 style="color:#fff;">اطلاعات تماس</h3>
+        <div class="c-contact-card__row">
+          <span>📍</span><span>{{ site_settings.address_line }}</span>
+        </div>
+        <div class="c-contact-card__row">
+          <span>📞</span>
+          <a href="tel:{{ site_settings.phone_primary }}">{{ site_settings.phone_primary }}</a>
+          {% if site_settings.phone_secondary %}
+            <span aria-hidden="true"> / </span>
+            <a href="tel:{{ site_settings.phone_secondary }}">{{ site_settings.phone_secondary }}</a>
+          {% endif %}
+        </div>
+        {% if site_settings.google_maps_embed_url %}
+        <div style="margin-top: var(--space-4); border-radius: var(--radius-md); overflow: hidden;">
+          <iframe src="{{ site_settings.google_maps_embed_url }}" width="100%" height="220" style="border:0;" loading="lazy"></iframe>
+        </div>
+        {% endif %}
+      </div>
+
+      {% include "includes/working_hours.html" %}
+    </div>
+  </section>
+
+{% endblock %}

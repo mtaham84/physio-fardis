@@ -1,0 +1,61 @@
+/* ==========================================================================
+   04-objects/layout.css
+   Composition-only patterns (CUBE's "Composition"): containers, grids,
+   section rhythm. No color, no typography choices — purely structural.
+   ========================================================================== */
+
+.o-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.o-section {
+  padding-block: var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .o-section { padding-block: var(--space-16); }
+}
+
+.o-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (min-width: 1024px) {
+  .o-grid { grid-template-columns: repeat(12, 1fr); gap: var(--space-6); }
+}
+
+.o-grid--services {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .o-grid--services { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .o-grid--services { grid-template-columns: repeat(3, 1fr); }
+}
+
+.o-stack > * + * {
+  margin-block-start: var(--space-4);
+}
+
+.o-grid--split {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .o-grid--split { grid-template-columns: 1fr 2fr; }
+}
+
+.o-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}

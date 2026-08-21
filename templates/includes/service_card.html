@@ -1,0 +1,23 @@
+{% load static media_tags %}
+<article class="c-service-card u-fade-in">
+  <div class="c-service-card__image">
+    {% responsive_image service.card_image %}
+  </div>
+  <div class="c-service-card__body">
+    {% if service.icon %}
+      <span class="c-service-card__icon" aria-hidden="true">{{ service.icon }}</span>
+    {% endif %}
+    <h3 class="c-service-card__title">{{ service.title }}</h3>
+    <p class="c-service-card__desc">{{ service.short_description }}</p>
+    <button
+      class="c-service-card__trigger"
+      data-service-trigger="service-detail-{{ service.id }}"
+      aria-controls="service-detail-{{ service.id }}"
+      aria-expanded="false">
+      جزئیات بیشتر
+      <svg class="c-icon-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+  </div>
+</article>

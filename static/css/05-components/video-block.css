@@ -1,0 +1,75 @@
+/* ==========================================================================
+   05-components/video-block.css
+   ========================================================================== */
+
+.c-video {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-text-primary);
+  aspect-ratio: 16 / 9;
+}
+
+/* `picture` is inline by default — the poster's <picture> wrapper (Phase 5,
+   {% responsive_image %}) needs to fill .c-video the same way the old bare
+   <img> did. */
+.c-video picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.c-video__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.c-video__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c-video__play-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.c-video:hover .c-video__play-icon {
+  transform: scale(1.06);
+}
+
+.c-video__caption {
+  margin-top: var(--space-2);
+}
+
+/* Visible, collapsible transcript — accessibility, not schema-only (Phase 0 §6b) */
+.c-video__transcript-toggle {
+  margin-top: var(--space-3);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.c-video__transcript {
+  margin-top: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: none;
+}
+
+.c-video__transcript.is-open {
+  display: block;
+}

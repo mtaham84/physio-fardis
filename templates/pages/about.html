@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+  {% include "includes/breadcrumb.html" with trail=breadcrumb_trail %}
+
+  <section class="o-container" style="padding-block: var(--space-8) 0;">
+    <span class="c-hero__eyebrow">درباره ما</span>
+    <h1>{{ site_settings.clinic_name }}</h1>
+    <p style="max-width: 60ch; margin-top: var(--space-3);">{{ site_settings.tagline }}</p>
+  </section>
+
+  {% comment %}
+    Promotional clinic banner — supplied directly by the client. Framed as
+    a bordered, rounded card so it reads as a piece of content rather than
+    a stray floating image; sized to its real aspect ratio (1280x722) so
+    there's no layout shift while it loads.
+  {% endcomment %}
+  <section class="o-container" style="padding-block: var(--space-6);">
+    <img
+      src="{% static 'img/clinic-banner.jpg' %}"
+      alt="بنر تبلیغاتی کلینیک فیزیوتراپی مرکزی فردیس — خدمات و اطلاعات تماس"
+      width="1280" height="722"
+      loading="lazy"
+      style="width:100%; max-width:900px; margin-inline:auto; display:block; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--color-border);">
+  </section>
+
+  <section class="o-container o-section">
+    {% include "includes/timeline.html" %}
+  </section>
+
+  <section class="o-container o-section" style="padding-block: var(--space-8);">
+    <div class="c-contact-card u-fade-in" style="text-align: center;">
+      <h3 style="color:#fff;">آماده شروع درمان هستید؟</h3>
+      <p style="color: rgba(255,255,255,0.85); margin: var(--space-2) 0 var(--space-4);">
+        همین حالا با کلینیک تماس بگیرید تا وقت مشاوره‌ی شما هماهنگ شود.
+      </p>
+      <a href="tel:{{ site_settings.phone_primary }}" class="c-button c-button--primary c-button--lg">
+        {{ site_settings.phone_primary }}
+      </a>
+      {% if site_settings.phone_secondary %}
+        <a href="tel:{{ site_settings.phone_secondary }}" class="c-button c-button--secondary c-button--lg">
+          {{ site_settings.phone_secondary }}
+        </a>
+      {% endif %}
+    </div>
+  </section>
+
+{% endblock %}

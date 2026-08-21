@@ -1,0 +1,21 @@
+{% load media_tags %}
+{% include "includes/section_header.html" with eyebrow="داستان ما" heading=clinic_history.title %}
+
+<div class="o-grid o-grid--split">
+  <div class="u-fade-in">
+    {% responsive_image clinic_history.image css_class="c-timeline__image" %}
+    <p>{{ clinic_history.body }}</p>
+  </div>
+
+  <div class="u-fade-in">
+    <ol class="c-timeline">
+      {% for milestone in clinic_history.milestones.all %}
+        <li class="c-timeline__item">
+          <span class="c-timeline__year">{{ milestone.year }}</span>
+          <h4 class="c-timeline__title">{{ milestone.title }}</h4>
+          {% if milestone.description %}<p>{{ milestone.description }}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+/* ==========================================================================
+   05-components/timeline.css — clinic history milestones
+   ========================================================================== */
+
+.c-timeline__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-6);
+}
+
+.c-timeline {
+  position: relative;
+  padding-inline-start: var(--space-6);
+  border-inline-start: 2px solid var(--color-border);
+}
+
+.c-timeline__item {
+  position: relative;
+  padding-bottom: var(--space-6);
+}
+
+.c-timeline__item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--space-6) * -1 - 5px);
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  border: 2px solid var(--color-bg);
+}
+
+.c-timeline__year {
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: var(--text-small);
+}
+
+.c-timeline__title {
+  margin-block: var(--space-1);
+}

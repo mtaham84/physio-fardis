@@ -1,0 +1,59 @@
+{% load media_tags %}
+<footer class="c-footer">
+  <div class="o-container c-footer__grid">
+    <div>
+      <h3 class="c-footer__heading">{{ site_settings.clinic_name }}</h3>
+      <p>{{ site_settings.tagline }}</p>
+      <p class="u-mt-0">{{ site_settings.address_line }}</p>
+      {% if site_settings.google_maps_embed_url %}
+        <div class="c-footer__map">
+          <iframe src="{{ site_settings.google_maps_embed_url }}" loading="lazy" title="نقشه محل کلینیک"></iframe>
+        </div>
+      {% endif %}
+      <p class="u-mt-0">
+        <a href="tel:{{ site_settings.phone_primary }}">{{ site_settings.phone_primary }}</a>
+        {% if site_settings.phone_secondary %}
+          <span aria-hidden="true"> / </span>
+          <a href="tel:{{ site_settings.phone_secondary }}">{{ site_settings.phone_secondary }}</a>
+        {% endif %}
+      </p>
+
+      <div class="c-footer__social">
+        {% for link in social_links %}
+          <a href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.get_platform_display }}">
+            {% if link.icon_image %}
+              {% responsive_image link.icon_image css_class="c-footer__social-icon" %}
+            {% elif link.icon_class %}
+              <span aria-hidden="true" class="{{ link.icon_class }}"></span>
+            {% else %}
+              <span aria-hidden="true">●</span>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div>
+      <h4 class="c-footer__heading">دسترسی سریع</h4>
+      <ul class="c-footer__links">
+        {% for item in nav_items %}
+          <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="c-footer__heading">ساعات کاری</h4>
+      {% if site_settings.hours_note %}
+        <div class="u-mt-0">{{ site_settings.hours_note|linebreaks }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="o-container c-footer__bottom">
+    <span>© {% now "Y" %} {{ site_settings.clinic_name }}. تمامی حقوق محفوظ است.</span>
+    {% if site_settings.google_maps_embed_url %}
+      <a href="{{ site_settings.google_maps_embed_url }}" target="_blank" rel="noopener">مسیر رسیدن روی نقشه</a>
+    {% endif %}
+  </div>
+</footer>

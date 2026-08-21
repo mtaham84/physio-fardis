@@ -1,0 +1,13 @@
+{% comment %}
+Revised: the clinic operates by appointment, not fixed daily hours, so a
+per-day open/closed table (and the JS-driven "open now" indicator that
+went with it) was actively misleading. This now just displays
+SiteSettings.hours_note as free text — a content field the client edits
+directly, matching how they actually operate.
+{% endcomment %}
+<div class="c-hours u-fade-in">
+  <h3 class="u-mt-0">ساعات کاری</h3>
+  {% if site_settings.hours_note %}
+    <div class="c-hours__note">{{ site_settings.hours_note|linebreaks }}</div>
+  {% endif %}
+</div>

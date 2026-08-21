@@ -1,0 +1,38 @@
+# Install: copy to /etc/systemd/system/clinic.service, edit the three
+# /path/to/... placeholders, then:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now clinic
+#
+# Rollback: `sudo systemctl status clinic` / `journalctl -u clinic -f` for
+# logs (see LOGGING in config/settings/production.py — this is where those
+# console-handler log lines end up). See docs/phase6-deployment-security.md
+# §Rollback for the full procedure (previous release + migration reversal).
+
+[Unit]
+Description=Clinic website (Gunicorn)
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=clinic
+Group=clinic
+WorkingDirectory=/path/to/clinic_project
+EnvironmentFile=/path/to/clinic_project/.env
+ExecStart=/path/to/clinic_project/venv/bin/gunicorn -c deploy/gunicorn.conf.py config.wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Defense-in-depth sandboxing — the app process gets no more filesystem/
+# privilege access than it actually needs. NoNewPrivileges/ProtectSystem
+# cost nothing functionally since Gunicorn never needs to write outside
+# the app dir (media/ and staticfiles/ are both under WorkingDirectory).
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/path/to/clinic_project/media /path/to/clinic_project/staticfiles
+
+[Install]
+WantedBy=multi-user.target

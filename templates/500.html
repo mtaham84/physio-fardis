@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مشکلی در سرور پیش آمد</title>
+  <!--
+    Deliberately standalone — does NOT extend base.html. base.html's
+    context processor (apps/core/context_processors.py) queries
+    SiteSettings/NavigationItem/etc. from the database on every render.
+    A database outage is one of the most likely real causes of a 500, so
+    a 500 page that itself depends on a working database can cascade
+    into a second failure while trying to render the FIRST one — Django
+    would then fall back to its own bare built-in error text anyway,
+    defeating the point of having a custom page at all. Inline styles,
+    no static file requests, no template inheritance, no DB queries:
+    this renders even when everything else is on fire.
+  -->
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FAF8F5;
+      color: #23262B;
+      font-family: -apple-system, "Segoe UI", Tahoma, sans-serif;
+      direction: rtl;
+      text-align: center;
+    }
+    .wrap { max-width: 420px; padding: 24px; }
+    .eyebrow { color: #0F5C56; font-weight: 700; font-size: 14px; }
+    h1 { font-size: 28px; margin: 12px 0; }
+    p { color: #5B6169; line-height: 1.6; margin-bottom: 24px; }
+    a {
+      display: inline-block;
+      background: #0F5C56;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">۵۰۰</div>
+    <h1>مشکلی در سرور پیش آمد</h1>
+    <p>این خطا از سمت ما بوده و بررسی می‌شود. لطفاً چند دقیقه دیگر دوباره تلاش کنید.</p>
+    <a href="/">بازگشت به صفحه اصلی</a>
+  </div>
+</body>
+</html>

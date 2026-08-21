@@ -1,0 +1,21 @@
+{% comment %}
+Expects `faqs` in context (a queryset/list of FAQ). Uses native
+<details>/<summary> — free keyboard support and open/close state, no JS
+needed, consistent with the "minimal JS" performance budget (Phase 0 §17).
+FAQ JSON-LD schema is a Phase 4 task.
+{% endcomment %}
+{% if faqs %}
+<div class="c-faq u-fade-in">
+  {% for faq in faqs %}
+    <details class="c-faq__item">
+      <summary class="c-faq__question">
+        {{ faq.question }}
+        <svg class="c-faq__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </summary>
+      <div class="c-faq__answer">{{ faq.answer|linebreaks }}</div>
+    </details>
+  {% endfor %}
+</div>
+{% endif %}

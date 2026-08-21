@@ -1,0 +1,54 @@
+/* ==========================================================================
+   05-components/gallery.css
+   Clinic office photo gallery — square tiles, subtle zoom on hover.
+   ========================================================================== */
+
+.c-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .c-gallery { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .c-gallery { grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+}
+
+.c-gallery__item {
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  background: var(--color-primary-tint);
+}
+
+.c-gallery__item picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.c-gallery__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.c-gallery__item:hover .c-gallery__img {
+  transform: scale(1.05);
+}
+
+.c-gallery__caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: var(--space-2) var(--space-3);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+  color: #fff;
+  font-size: var(--text-small);
+}

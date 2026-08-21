@@ -1,0 +1,40 @@
+{% load static %}
+<header class="c-header">
+  <div class="o-container c-header__bar">
+    {# site_settings.logo is optional (SiteSettings, apps/core/models.py) — falls back to the clinic name as text so the header never breaks for a clinic that hasn't uploaded a logo yet. #}
+    <a href="/" class="c-header__logo">
+      {% if site_settings.logo %}
+        <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.clinic_name }}" class="c-header__logo-img">
+      {% else %}
+        {{ site_settings.clinic_name }}
+      {% endif %}
+    </a>
+
+    <nav class="c-nav" aria-label="ناوبری اصلی">
+      {% for item in nav_items %}
+        <a href="{{ item.url }}"
+           class="c-nav__link{% if item.url == request.path %} is-active{% endif %}"
+           {% if item.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>
+          {{ item.label }}
+        </a>
+      {% endfor %}
+    </nav>
+
+    <div class="o-cluster">
+      <a href="tel:{{ site_settings.phone_primary }}" class="c-button c-button--primary c-button--sm">
+        {{ site_settings.phone_primary }}
+      </a>
+      <button class="c-header__menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="باز کردن منو">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="c-nav--mobile o-container" aria-label="ناوبری موبایل">
+    {% for item in nav_items %}
+      <a href="{{ item.url }}" class="c-nav__link">{{ item.label }}</a>
+    {% endfor %}
+  </nav>
+</header>

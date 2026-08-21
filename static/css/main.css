@@ -1,0 +1,24 @@
+/* ==========================================================================
+   main.css — ITCSS entry point. Order is load-bearing: each layer has
+   higher specificity than the last, by construction, so specificity
+   fights (the #1 reason server-rendered CSS rots over 2-3 years) can't
+   happen. Do not reorder these imports. See Phase 0 §13.
+   ========================================================================== */
+
+@import url("00-settings/tokens.css");
+@import url("02-generic/reset.css");
+@import url("03-elements/base.css");
+@import url("04-objects/layout.css");
+@import url("05-components/button.css");
+@import url("05-components/header.css");
+@import url("05-components/hero.css");
+@import url("05-components/service-card.css");
+@import url("05-components/breadcrumb.css");
+@import url("05-components/faq-accordion.css");
+@import url("05-components/timeline.css");
+@import url("05-components/video-block.css");
+@import url("05-components/working-hours.css");
+@import url("05-components/footer.css");
+@import url("05-components/gallery.css");
+@import url("05-components/booking-links.css");
+@import url("06-utilities/utilities.css");

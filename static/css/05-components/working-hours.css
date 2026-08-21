@@ -1,0 +1,27 @@
+/* ==========================================================================
+   05-components/working-hours.css
+   Revised: the open/closed status badge and per-day list are gone — the
+   clinic runs by appointment, not fixed daily hours, so that structured
+   display was actively misleading rather than just unused. Replaced with
+   a simple free-text note (SiteSettings.hours_note).
+   ========================================================================== */
+
+.c-hours {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+.c-hours__note {
+  color: var(--color-text-secondary);
+  margin-top: var(--space-2);
+}
+
+.c-hours__note p {
+  margin: 0 0 var(--space-2) 0;
+}
+
+.c-hours__note p:last-child {
+  margin-bottom: 0;
+}

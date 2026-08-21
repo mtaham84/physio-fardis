@@ -1,0 +1,9 @@
+{% if booking_links %}
+<div class="c-booking-links">
+  {% for link in booking_links %}
+    <a href="{{ link.url }}" target="_blank" rel="noopener" class="c-button c-button--secondary">
+      رزرو نوبت از {{ link.name }}
+    </a>
+  {% endfor %}
+</div>
+{% endif %}

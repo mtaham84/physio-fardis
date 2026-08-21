@@ -1,0 +1,30 @@
+{% load seo_tags media_tags %}
+{% for video in videos %}
+<div class="u-fade-in" style="margin-bottom: var(--space-8);">
+  {% schema_video video=video %}
+  <div class="c-video" {% if video.embed_url %}data-embed-url="{{ video.embed_url }}"{% elif video.video_file %}data-video-url="{{ video.video_file.url }}"{% endif %}>
+    {% responsive_image video.poster_image css_class="c-video__poster" %}
+    <button class="c-video__play" data-video-play aria-label="پخش ویدیو: {{ video.title }}">
+      <span class="c-video__play-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </span>
+    </button>
+  </div>
+
+  {% if video.caption %}<small class="c-video__caption u-text-secondary">{{ video.caption }}</small>{% endif %}
+
+  {% if video.transcript %}
+    <button
+      class="c-video__transcript-toggle"
+      data-transcript-toggle="transcript-{{ video.id }}"
+      data-label-open="نمایش متن ویدیو"
+      data-label-close="پنهان کردن متن ویدیو"
+      aria-expanded="false">
+      نمایش متن ویدیو
+    </button>
+    <div id="transcript-{{ video.id }}" class="c-video__transcript">
+      {{ video.transcript|linebreaks }}
+    </div>
+  {% endif %}
+</div>
+{% endfor %}

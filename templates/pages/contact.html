@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+  {% include "includes/breadcrumb.html" with trail=breadcrumb_trail %}
+
+  <section class="o-container" style="padding-block: var(--space-8) 0;">
+    <span class="c-hero__eyebrow">در ارتباط باشید</span>
+    <h1>تماس با ما</h1>
+    <p style="max-width: 60ch; margin-top: var(--space-3);">
+      برای رزرو وقت مشاوره یا هر سوالی درباره‌ی خدمات کلینیک، از راه‌های زیر با ما در ارتباط باشید.
+    </p>
+  </section>
+
+  <section class="o-container o-section">
+    <div class="o-grid o-grid--split">
+
+      <div class="c-contact-card u-fade-in">
+        <h3 style="color:#fff;">اطلاعات تماس</h3>
+        <div class="c-contact-card__row">
+          <span>📍</span><span>{{ site_settings.address_line }}</span>
+        </div>
+        <div class="c-contact-card__row">
+          <span>📞</span>
+          <a href="tel:{{ site_settings.phone_primary }}">{{ site_settings.phone_primary }}</a>
+          {% if site_settings.phone_secondary %}
+            <span aria-hidden="true"> / </span>
+            <a href="tel:{{ site_settings.phone_secondary }}">{{ site_settings.phone_secondary }}</a>
+          {% endif %}
+        </div>
+        {% if site_settings.email %}
+        <div class="c-contact-card__row">
+          <span>✉️</span><a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a>
+        </div>
+        {% endif %}
+
+        {% if social_links %}
+        <div class="c-footer__social" style="margin-top: var(--space-4);">
+          {% load media_tags %}
+          {% for link in social_links %}
+            <a href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.get_platform_display }}">
+              {% if link.icon_image %}
+                {% responsive_image link.icon_image css_class="c-footer__social-icon" %}
+              {% elif link.icon_class %}
+                <span aria-hidden="true" class="{{ link.icon_class }}"></span>
+              {% else %}
+                <span aria-hidden="true">●</span>
+              {% endif %}
+            </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      {% include "includes/working_hours.html" %}
+    </div>
+
+    {% if site_settings.google_maps_embed_url %}
+    <div style="margin-top: var(--space-8); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md);">
+      <iframe src="{{ site_settings.google_maps_embed_url }}" width="100%" height="360" style="border:0; display:block;" loading="lazy" title="نقشه محل کلینیک"></iframe>
+    </div>
+    {% endif %}
+  </section>
+
+  {% if booking_links %}
+  <section class="o-container o-section" style="padding-block: 0 var(--space-8); max-width: 700px;">
+    {% include "includes/section_header.html" with eyebrow="دریافت نوبت" heading="رزرو نوبت آنلاین" center=True %}
+    {% include "includes/booking_links.html" %}
+  </section>
+  {% endif %}
+
+{% endblock %}

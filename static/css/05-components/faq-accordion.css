@@ -1,0 +1,45 @@
+/* ==========================================================================
+   05-components/faq-accordion.css
+   Styled native <details>/<summary> — no JS state to keep in sync.
+   ========================================================================== */
+
+.c-faq {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.c-faq__item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.c-faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Remove default disclosure marker across browsers */
+.c-faq__question::-webkit-details-marker { display: none; }
+.c-faq__question::marker { content: ""; }
+
+.c-faq__chevron {
+  flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.c-faq__item[open] .c-faq__chevron {
+  transform: rotate(180deg);
+}
+
+.c-faq__answer {
+  margin-top: var(--space-3);
+  color: var(--color-text-secondary);
+}

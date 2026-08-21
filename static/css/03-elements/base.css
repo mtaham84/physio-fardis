@@ -1,0 +1,45 @@
+/* ==========================================================================
+   03-elements/base.css
+   Bare element styling (no classes) — the visual defaults every page gets
+   before any component or utility touches it.
+   ========================================================================== */
+
+body {
+  font-family: var(--font-base);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  color: var(--color-text-primary);
+  background: var(--color-bg);
+  direction: rtl;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+h1 { font-size: var(--text-h1); line-height: var(--text-h1-lh); }
+h2 { font-size: var(--text-h2); line-height: var(--text-h2-lh); font-weight: 600; }
+h3 { font-size: var(--text-h3); line-height: var(--text-h3-lh); font-weight: 600; }
+
+p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+small {
+  font-size: var(--text-small);
+  line-height: var(--text-small-lh);
+}
+
+/* Visible, non-negotiable focus ring — accessibility is not optional (Phase 0 §20) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}

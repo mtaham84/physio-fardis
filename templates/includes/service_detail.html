@@ -1,0 +1,74 @@
+{% load media_tags %}
+{% comment %}
+Shared detail panel — expects `service` in context.
+
+Revision: dedicated per-service pages (/services/<slug>/) were removed
+entirely per request — this panel is now the ONLY place a service's full
+detail is ever shown (the homepage inline expand). Every sub-service
+(e.g. لیزر پرتوان / لیزر کم‌توان) renders as an image card nested under
+its parent's panel — has_dedicated_page still exists on the model but is
+no longer read here, since there's no separate page to route a promoted
+sub-service to anymore.
+{% endcomment %}
+<div id="service-detail-{{ service.id }}" class="c-service-detail" role="region" aria-label="{{ service.title }}">
+  {% if service.hero_image or service.card_image %}
+    <div class="c-service-detail__image">
+      {% responsive_image service.hero_image|default:service.card_image css_class="c-service-detail__img" %}
+    </div>
+  {% endif %}
+
+  <div class="c-service-detail__grid">
+    <div>
+      {% if service.intro %}<p>{{ service.intro }}</p>{% endif %}
+
+      {% if service.benefits %}
+        <h4 class="u-mt-0">مزایا</h4>
+        <ul class="c-service-detail__list">
+          {% for line in service.benefits.splitlines %}
+            <li>{{ line }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+
+    <div>
+      {% if service.indications %}
+        <h4 class="u-mt-0">موارد کاربرد</h4>
+        <ul class="c-service-detail__list">
+          {% for line in service.indications.splitlines %}
+            <li>{{ line }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <a href="tel:{{ site_settings.phone_primary }}" class="c-button c-button--primary">
+        تماس بگیرید
+      </a>
+    </div>
+  </div>
+
+  {% if service.sub_services.all %}
+    <div class="c-service-detail__subsections">
+      {% for sub in service.sub_services.all %}
+        <div class="c-subservice-card">
+          {% if sub.card_image %}
+            <div class="c-subservice-card__image">
+              {% responsive_image sub.card_image css_class="c-subservice-card__img" %}
+            </div>
+          {% endif %}
+          <div class="c-subservice-card__body">
+            <h4 class="c-subservice-card__title">{{ sub.title }}</h4>
+            {% if sub.intro %}<p>{{ sub.intro }}</p>{% endif %}
+            {% if sub.indications %}
+              <ul class="c-service-detail__list">
+                {% for line in sub.indications.splitlines %}
+                  <li>{{ line }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

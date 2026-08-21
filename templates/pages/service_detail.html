@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load seo_tags %}
+
+{% block content %}
+
+  {% schema_breadcrumb trail=breadcrumb_trail %}
+  {% schema_faq faqs=faqs %}
+
+  {% include "includes/breadcrumb.html" with trail=breadcrumb_trail %}
+
+  <section class="o-container" style="padding-block: var(--space-8) 0;">
+    <span class="c-hero__eyebrow">خدمات درمانی</span>
+    <h1>{{ service.title }}</h1>
+    <p style="max-width: 60ch; margin-top: var(--space-3);">{{ service.short_description }}</p>
+  </section>
+
+  <section class="o-container o-section">
+    {% with on_service_page=True %}
+      {% include "includes/service_detail.html" with service=service on_service_page=on_service_page %}
+    {% endwith %}
+  </section>
+
+  {% if faqs %}
+  <section class="o-container o-section" style="max-width: 800px;">
+    {% include "includes/section_header.html" with eyebrow="سوالات متداول" heading="پرسش‌های پرتکرار" %}
+    {% include "includes/faq_accordion.html" %}
+  </section>
+  {% endif %}
+
+  {% if related_services %}
+  <section class="o-container o-section">
+    {% include "includes/section_header.html" with eyebrow="سایر خدمات" heading="خدمات مرتبط دیگر" %}
+    <div class="o-grid o-grid--services">
+      {% for related in related_services %}
+        <article class="c-service-card u-fade-in">
+          <div class="c-service-card__body">
+            <h3 class="c-service-card__title">{{ related.title }}</h3>
+            <p class="c-service-card__desc">{{ related.short_description }}</p>
+            <a href="{{ related.get_absolute_url }}" class="c-service-card__trigger">
+              مشاهده جزئیات
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform: rotate(90deg);">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="o-container o-section" style="padding-block: var(--space-8);">
+    <div class="c-contact-card u-fade-in" style="text-align: center;">
+      <h3 style="color:#fff;">آماده شروع درمان هستید؟</h3>
+      <p style="color: rgba(255,255,255,0.85); margin: var(--space-2) 0 var(--space-4);">
+        برای دریافت مشاوره و بررسی مناسب بودن {{ service.title }} برای شرایط شما، همین حالا تماس بگیرید.
+      </p>
+      <a href="tel:{{ site_settings.phone_primary }}" class="c-button c-button--primary c-button--lg">
+        {{ site_settings.phone_primary }}
+      </a>
+    </div>
+  </section>
+
+{% endblock %}

@@ -1,0 +1,12 @@
+/* ==========================================================================
+   05-components/booking-links.css
+   Third-party appointment/directory platform links (Phase: admin-manageable
+   list, not hardcoded — see BookingPlatformLink model).
+   ========================================================================== */
+
+.c-booking-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}

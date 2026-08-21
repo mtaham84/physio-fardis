@@ -1,0 +1,18 @@
+{% load media_tags %}
+<section class="o-container c-hero">
+  <div>
+    <span class="c-hero__eyebrow">فیزیوتراپی تخصصی در فردیس</span>
+    <h1 class="c-hero__heading">{{ hero.heading }}</h1>
+    <p class="c-hero__subheading">{{ hero.subheading }}</p>
+    <div class="c-hero__actions">
+      <a href="tel:{{ site_settings.phone_primary }}" class="c-button c-button--primary c-button--lg">
+        تماس با کلینیک
+      </a>
+    </div>
+  </div>
+
+  <div class="c-hero__visual">
+    {# LCP element — eager + high priority, never lazy-loaded; the matching <link rel="preload"> lives in base.html and must keep pointing at the same original-format URL used here. #}
+    {% responsive_image hero.background_image loading="eager" fetchpriority="high" %}
+  </div>
+</section>
