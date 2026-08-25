@@ -128,7 +128,7 @@ class Command(BaseCommand):
     def seed_booking_links(self):
         links = [
             ("همگام", "https://hamghadamcenter.ir/center/7481/%D9%81%DB%8C%D8%B2%DB%8C%D9%88%D8%AA%D8%B1%D8%A7%D9%BE%DB%8C-%D9%85%D8%B1%DA%A9%D8%B2%DB%8C-%D9%81%D8%B1%D8%AF%DB%8C%D8%B3/", 0),
-            ("پزشکان خوب", "https://pezeshkanekhoob.com/doctor/%D9%81%DB%8C%D8%B2%DB%8C%D9%88%D8%AA%D8%B1%D8%A7%D9%BE%DB%8C-%D9%85%D8%B1%DA%A9%D8%B2%DB%8C-%D9%81%D8%B1%D8%AF%DB%8C%D8%B3/fiziotrapy-fardis", 1),
+            ("پزشکان خوب", "https://pezeshkanekhoob.com/doctor/%D9%81%DB%8C%D8%B2%DB%8C%D9%88%D8%AA%D8%B1%D8%A7%D9%BE%DB%8C-%D9%85%D8%B1%DA%A9%D8%B2%DB%8C-%D9%81%D8%B1%D8%AF%DB%8C%D8%B3/fiziotrapy-fardiss#!", 1),
         ]
         for name, url, order in links:
             self._upsert(

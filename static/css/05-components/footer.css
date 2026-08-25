@@ -61,6 +61,11 @@
   margin-bottom: var(--space-3);
 }
 
+.c-footer__map {
+  margin-block: var(--space-4);
+  max-width: 420px;
+}
+
 .c-footer__links {
   list-style: none;
   display: flex;

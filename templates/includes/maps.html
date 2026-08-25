@@ -1,0 +1,20 @@
+{% comment %}
+Shows up to two map embeds — site_settings.google_maps_embed_url (first
+map, e.g. Balad) and site_settings.neshan_map_embed_url (second map,
+e.g. Neshan). Either can be blank; only the ones that are set render.
+Pass `height` (px, default 220) to control iframe height at each call site.
+{% endcomment %}
+{% if site_settings.google_maps_embed_url or site_settings.neshan_map_embed_url %}
+<div class="c-maps">
+  {% if site_settings.google_maps_embed_url %}
+    <div class="c-maps__item">
+      <iframe src="{{ site_settings.google_maps_embed_url }}" height="{{ height|default:220 }}" style="border:0;" loading="lazy" title="نقشه محل کلینیک"></iframe>
+    </div>
+  {% endif %}
+  {% if site_settings.neshan_map_embed_url %}
+    <div class="c-maps__item">
+      <iframe src="{{ site_settings.neshan_map_embed_url }}" height="{{ height|default:220 }}" style="border:0;" loading="lazy" title="نقشه محل کلینیک - نشان"></iframe>
+    </div>
+  {% endif %}
+</div>
+{% endif %}

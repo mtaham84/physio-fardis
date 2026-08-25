@@ -42,7 +42,7 @@ class SiteSettingsAdmin(SingletonAdminMixin, admin.ModelAdmin):
             "fields": (
                 "phone_primary", "phone_secondary", "email",
                 "address_line", "city", "region", "postal_code", "country",
-                "latitude", "longitude", "google_maps_embed_url", "service_area",
+                "latitude", "longitude", "google_maps_embed_url", "neshan_map_embed_url", "service_area",
             ),
             "description": "service_area feeds LocalBusiness schema's areaServed — see Phase 0 §6c.",
         }),

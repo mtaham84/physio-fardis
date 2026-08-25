@@ -45,6 +45,8 @@ CSS_ORDER = [
     "05-components/footer.css",
     "05-components/gallery.css",
     "05-components/booking-links.css",
+    "05-components/maps.css",
+    "05-components/banner-image.css",
     "06-utilities/utilities.css",
 ]
 

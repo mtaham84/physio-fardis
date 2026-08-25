@@ -5,9 +5,9 @@
       <h3 class="c-footer__heading">{{ site_settings.clinic_name }}</h3>
       <p>{{ site_settings.tagline }}</p>
       <p class="u-mt-0">{{ site_settings.address_line }}</p>
-      {% if site_settings.google_maps_embed_url %}
+      {% if site_settings.google_maps_embed_url or site_settings.neshan_map_embed_url %}
         <div class="c-footer__map">
-          <iframe src="{{ site_settings.google_maps_embed_url }}" loading="lazy" title="نقشه محل کلینیک"></iframe>
+          {% include "includes/maps.html" with height=180 %}
         </div>
       {% endif %}
       <p class="u-mt-0">

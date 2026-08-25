@@ -13,13 +13,15 @@
     <div class="o-grid o-grid--services">
       {% for service in services %}
         {% include "includes/service_card.html" %}
+        {% comment %}
+          .c-service-detail spans grid-column:1/-1, so placing it right
+          after its own card in DOM order makes CSS Grid render it as a
+          full-width row directly under that specific card — not bunched
+          at the end after every card, which is how this used to work.
+        {% endcomment %}
+        {% include "includes/service_detail.html" %}
       {% endfor %}
     </div>
-
-    {# Detail panels render after the grid, not per-card, so an open panel pushes content down without breaking the card grid's row heights. #}
-    {% for service in services %}
-      {% include "includes/service_detail.html" %}
-    {% endfor %}
   </section>
 
   <section class="o-container o-section" id="about">
@@ -30,12 +32,13 @@
       as a bordered card so it reads as content, sized to its real
       aspect ratio (1280x722) so there's no layout shift while it loads.
     {% endcomment %}
-    <img
-      src="{% static 'img/clinic-banner.jpg' %}"
-      alt="بنر تبلیغاتی کلینیک فیزیوتراپی مرکزی فردیس — خدمات و اطلاعات تماس"
-      width="1280" height="722"
-      loading="lazy"
-      style="width:100%; max-width:900px; margin:var(--space-8) auto 0; display:block; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--color-border);">
+    <div class="c-banner-image" style="margin-top: var(--space-8);">
+      <img
+        src="{% static 'img/clinic-banner.jpg' %}"
+        alt="بنر تبلیغاتی کلینیک فیزیوتراپی مرکزی فردیس — خدمات و اطلاعات تماس"
+        width="1280" height="722"
+        loading="lazy">
+    </div>
   </section>
 
   {% if gallery_images %}
@@ -74,11 +77,9 @@
             <a href="tel:{{ site_settings.phone_secondary }}">{{ site_settings.phone_secondary }}</a>
           {% endif %}
         </div>
-        {% if site_settings.google_maps_embed_url %}
-        <div style="margin-top: var(--space-4); border-radius: var(--radius-md); overflow: hidden;">
-          <iframe src="{{ site_settings.google_maps_embed_url }}" width="100%" height="220" style="border:0;" loading="lazy"></iframe>
+        <div style="margin-top: var(--space-4);">
+          {% include "includes/maps.html" with height=200 %}
         </div>
-        {% endif %}
       </div>
 
       {% include "includes/working_hours.html" %}

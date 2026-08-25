@@ -1,0 +1,36 @@
+/* ==========================================================================
+   05-components/banner-image.css
+   The client-supplied promotional banner (clinic-banner.jpg) is a wide
+   landscape graphic (~16:9). Letting it free-scale via width:100% kept
+   its aspect ratio technically correct, but on a narrow phone it became
+   a short, thin strip with barely-legible text. Contained here in a
+   fixed-ratio box (closer to square on mobile, wider on desktop) with
+   object-fit:cover instead — same pattern as .c-hero__visual — so the
+   important part of the image stays reasonably large and legible at
+   every screen size instead of just shrinking uniformly.
+   ========================================================================== */
+
+.c-banner-image {
+  max-width: 900px;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-primary-tint);
+
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 640px) {
+  .c-banner-image {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.c-banner-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

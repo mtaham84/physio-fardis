@@ -62,7 +62,10 @@
       if (card) card.classList.toggle("is-open", !isCurrentlyOpen);
 
       if (!isCurrentlyOpen) {
-        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        // "start" (not "nearest") so opening a panel always scrolls
+        // precisely to it, rather than sometimes doing nothing if the
+        // browser judges it "close enough" to already be visible.
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     });
   });

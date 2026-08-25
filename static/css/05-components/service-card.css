@@ -88,6 +88,10 @@
 /* Expandable detail panel — shared by card-expand AND laser sub-sections */
 .c-service-detail {
   grid-column: 1 / -1;
+  /* Compensates for the sticky header (~88px tall) so scrollIntoView's
+     "start" alignment in main.js doesn't tuck the panel's top edge
+     behind it. */
+  scroll-margin-top: 96px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
