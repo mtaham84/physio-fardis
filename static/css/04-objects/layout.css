@@ -45,6 +45,14 @@
   margin-block-start: var(--space-4);
 }
 
+.o-grid--two-up {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .o-grid--two-up { grid-template-columns: repeat(2, 1fr); }
+}
+
 .o-grid--split {
   grid-template-columns: 1fr;
 }

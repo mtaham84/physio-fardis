@@ -28,16 +28,27 @@
     {% include "includes/timeline.html" %}
 
     {% comment %}
-      Same promotional banner used on /about/ — client-supplied, framed
-      as a bordered card so it reads as content, sized to its real
-      aspect ratio (1280x722) so there's no layout shift while it loads.
+      Two client-supplied promotional images — the full banner and a
+      compact business-card crop of the same design. Both framed as
+      bordered cards, both using the shared responsive aspect-ratio box
+      so neither ever looks stretched on a phone; side by side once
+      there's room (tablet+), stacked on mobile.
     {% endcomment %}
-    <div class="c-banner-image" style="margin-top: var(--space-8);">
-      <img
-        src="{% static 'img/clinic-banner.jpg' %}"
-        alt="بنر تبلیغاتی کلینیک فیزیوتراپی مرکزی فردیس — خدمات و اطلاعات تماس"
-        width="1280" height="722"
-        loading="lazy">
+    <div class="o-grid o-grid--two-up" style="margin-top: var(--space-8);">
+      <div class="c-banner-image">
+        <img
+          src="{% static 'img/clinic-banner.jpg' %}"
+          alt="بنر تبلیغاتی کلینیک فیزیوتراپی مرکزی فردیس — خدمات و اطلاعات تماس"
+          width="1280" height="722"
+          loading="lazy">
+      </div>
+      <div class="c-banner-image">
+        <img
+          src="{% static 'img/clinic-card-compact.jpg' %}"
+          alt="کارت ویزیت کلینیک فیزیوتراپی مرکزی فردیس"
+          width="453" height="307"
+          loading="lazy">
+      </div>
     </div>
   </section>
 

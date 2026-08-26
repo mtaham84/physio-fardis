@@ -167,6 +167,12 @@ textarea:focus-visible,
 .o-stack > * + * {
   margin-block-start: var(--space-4);
 }
+.o-grid--two-up {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .o-grid--two-up { grid-template-columns: repeat(2, 1fr); }
+}
 .o-grid--split {
   grid-template-columns: 1fr;
 }
@@ -868,18 +874,14 @@ textarea:focus-visible,
 /* 05-components/maps.css */
 .c-maps {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--space-3);
-}
-@media (min-width: 640px) {
-  .c-maps {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 .c-maps__item {
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--color-border);
+  min-width: 0;
 }
 .c-maps__item iframe {
   width: 100%;
