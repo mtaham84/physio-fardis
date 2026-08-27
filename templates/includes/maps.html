@@ -3,9 +3,16 @@ Shows up to two map embeds — site_settings.google_maps_embed_url (first
 map, e.g. Balad) and site_settings.neshan_map_embed_url (second map,
 e.g. Neshan). Either can be blank; only the ones that are set render.
 Pass `height` (px, default 220) to control iframe height at each call site.
+Pass `stacked=True` when the caller's own container is narrow (e.g. a
+card sharing a grid column with something else) — forces single-column
+always, since relying on auto-fit to infer "not enough room" turned out
+unreliable in a narrow parent (see Phase note in maps.css): Balad's own
+embed shows a "couldn't display" error below a certain width rather
+than shrinking gracefully, and a track can still end up under that
+width in edge cases even with a minmax() floor.
 {% endcomment %}
 {% if site_settings.google_maps_embed_url or site_settings.neshan_map_embed_url %}
-<div class="c-maps">
+<div class="c-maps{% if stacked %} c-maps--stacked{% endif %}">
   {% if site_settings.google_maps_embed_url %}
     <div class="c-maps__item">
       <iframe src="{{ site_settings.google_maps_embed_url }}" height="{{ height|default:220 }}" style="border:0;" loading="lazy" title="نقشه محل کلینیک"></iframe>

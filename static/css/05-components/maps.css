@@ -1,23 +1,28 @@
 /* ==========================================================================
    05-components/maps.css
-   Up to two map embeds (e.g. Balad + Neshan). Uses auto-fit based on the
-   PARENT CONTAINER's actual width, not the viewport — this component
-   gets dropped into contexts of very different widths (a wide footer
-   column, a full-width contact page section, but also a much narrower
-   card column on the homepage next to the working-hours card). A
-   viewport-width media query doesn't know about that narrower case: on
-   the homepage specifically, forcing 2 columns based on a wide viewport
-   squeezed each map well below Balad's minimum usable embed width,
-   which made Balad show its own "too small to display" error — even
-   though the exact same markup worked fine in the wider footer/contact
-   page contexts. auto-fit sidesteps this entirely: it measures the real
-   container, not the viewport.
+   Up to two map embeds (e.g. Balad + Neshan). auto-fit sizes columns
+   from the PARENT CONTAINER's actual width, not the viewport — needed
+   because this component appears in very different widths (a wide
+   footer column, a full-width contact page section, and a narrower card
+   column on the homepage next to the working-hours card).
+
+   auto-fit alone still isn't a hard guarantee: if the parent container
+   itself is narrower than the minmax() floor, the track can be forced
+   below Balad's minimum usable embed width, which makes Balad show its
+   own "couldn't display" error rather than degrading gracefully. The
+   .c-maps--stacked modifier below is the explicit, reliable fix for
+   known-narrow contexts (like the homepage contact card) — force a
+   single column always, rather than trust auto-sizing to infer it.
    ========================================================================== */
 
 .c-maps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--space-3);
+}
+
+.c-maps--stacked {
+  grid-template-columns: 1fr;
 }
 
 .c-maps__item {

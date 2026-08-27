@@ -877,6 +877,9 @@ textarea:focus-visible,
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--space-3);
 }
+.c-maps--stacked {
+  grid-template-columns: 1fr;
+}
 .c-maps__item {
   border-radius: var(--radius-md);
   overflow: hidden;
