@@ -1,35 +1,14 @@
 /* ==========================================================================
    05-components/maps.css
-   Up to two map embeds (e.g. Balad + Neshan). auto-fit sizes columns
-   from the PARENT CONTAINER's actual width, not the viewport — needed
-   because this component appears in very different widths (a wide
-   footer column, a full-width contact page section, and a narrower card
-   column on the homepage next to the working-hours card).
-
-   auto-fit alone still isn't a hard guarantee: if the parent container
-   itself is narrower than the minmax() floor, the track can be forced
-   below Balad's minimum usable embed width, which makes Balad show its
-   own "couldn't display" error rather than degrading gracefully. The
-   .c-maps--stacked modifier below is the explicit, reliable fix for
-   known-narrow contexts (like the homepage contact card) — force a
-   single column always, rather than trust auto-sizing to infer it.
+   Single map embed (Neshan) — see maps.html for why Balad was removed.
+   Kept as a small wrapper (not just a bare iframe) in case a second
+   provider is ever added back later.
    ========================================================================== */
-
-.c-maps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--space-3);
-}
-
-.c-maps--stacked {
-  grid-template-columns: 1fr;
-}
 
 .c-maps__item {
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--color-border);
-  min-width: 0;
 }
 
 .c-maps__item iframe {
