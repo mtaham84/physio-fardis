@@ -1,7 +1,7 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.contrib.sitemaps.views import sitemap
+from django.contrib.sitemaps.views import sitemap as django_sitemap
 from django.urls import include, path
 
 from apps.core.sitemaps import StaticViewSitemap
@@ -12,10 +12,13 @@ admin_path = getattr(settings, "ADMIN_URL_PATH", "admin/")
 sitemaps = {
     "static": StaticViewSitemap,
 }
-
+def sitemap_view(request):
+    response = django_sitemap(request, sitemaps=sitemaps)
+    response.headers.pop("X-Robots-Tag", None)
+    return response
 urlpatterns = [
     path(admin_path, admin.site.urls),
-    path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="sitemap"),
+    path("sitemap.xml", sitemap_view, name="sitemap"),
     path("robots.txt", robots_txt, name="robots_txt"),
     # Not under /admin/ and not behind the redirect middleware — Nginx
     # (deploy/nginx.conf) and any external uptime monitor hit this path

@@ -34,22 +34,16 @@
       so neither ever looks stretched on a phone; side by side once
       there's room (tablet+), stacked on mobile.
     {% endcomment %}
-    <div class="o-grid o-grid--two-up" style="margin-top: var(--space-8);">
-      <div class="c-banner-image">
-        <img
-          src="{% static 'img/clinic-banner.jpg' %}"
-          alt="بنر تبلیغاتی کلینیک فیزیوتراپی مرکزی فردیس — خدمات و اطلاعات تماس"
-          width="1280" height="722"
-          loading="lazy">
-      </div>
-      <div class="c-banner-image">
-        <img
-          src="{% static 'img/clinic-card-compact.jpg' %}"
-          alt="کارت ویزیت کلینیک فیزیوتراپی مرکزی فردیس"
-          width="453" height="307"
-          loading="lazy">
-      </div>
-    </div>
+    <div class="o-grid" style="margin-top: var(--space-8);">
+  <div class="c-banner-image" style="width: 100%;">
+    <img
+      src="{% static 'img/clinic-banner.jpg' %}"
+      alt="بنر تبلیغاتی کلینیک فیزیوتراپی مرکزی فردیس — خدمات و اطلاعات تماس"
+      width="1280" height="722"
+      loading="lazy"
+      style="width: 100%; height: auto;">
+  </div>
+</div>
   </section>
 
   {% if gallery_images %}
