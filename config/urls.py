@@ -12,6 +12,8 @@ admin_path = getattr(settings, "ADMIN_URL_PATH", "admin/")
 sitemaps = {
     "static": StaticViewSitemap,
 }
+
+
 def sitemap_view(request):
     response = django_sitemap(request, sitemaps=sitemaps)
     response.headers.pop("X-Robots-Tag", None)

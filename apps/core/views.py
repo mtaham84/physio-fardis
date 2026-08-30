@@ -31,11 +31,11 @@ def robots_txt(request):
     # here would silently stop matching the moment ADMIN_URL_PATH is
     # customized in production.py, which is the whole point of that
     # setting existing.
-    admin_path = getattr(settings, "ADMIN_URL_PATH", "admin/")
+    admin_path = getattr(settings, "ADMIN_URL_PATH", "admin/").strip("/")
     lines = [
         "User-agent: *",
         "Allow: /",
-        f"Disallow: /{admin_path}",
+        f"Disallow: /{admin_path}/",
         "",
         f"Sitemap: {sitemap_url}",
     ]
