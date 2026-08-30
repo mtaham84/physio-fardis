@@ -905,6 +905,9 @@ textarea:focus-visible,
 }
 .c-banner-image--card,
 .c-banner-image--natural {
+  width: 100%;
+  max-width: 900px;
+  grid-column: 1 / -1;
   aspect-ratio: auto;
 }
 .c-banner-image--card img,

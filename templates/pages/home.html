@@ -28,16 +28,15 @@
     {% include "includes/timeline.html" %}
 
     {% comment %}The single approved clinic card image, shown at its natural ratio.{% endcomment %}
-    <div style="margin-top: var(--space-8);">
-  <div class="c-banner-image c-banner-image--natural">
-    <img
-      src="{% static 'img/clinic-banner.jpg' %}"
-      alt="بنر تبلیغاتی کلینیک فیزیوتراپی مرکزی فردیس — خدمات و اطلاعات تماس"
-      width="453" height="307"
-      loading="lazy"
-      style="width: 100%; height: auto;">
-  </div>
-</div>
+    <div class="c-banner-single" style="margin-top: var(--space-8);">
+      <div class="c-banner-image c-banner-image--natural">
+        <img
+          src="{% static 'img/clinic-banner.jpg' %}"
+          alt="بنر تبلیغاتی کلینیک فیزیوتراپی مرکزی فردیس — خدمات و اطلاعات تماس"
+          width="453" height="307"
+          loading="lazy">
+      </div>
+    </div>
   </section>
 
   {% if gallery_images %}
