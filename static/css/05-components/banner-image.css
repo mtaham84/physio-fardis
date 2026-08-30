@@ -34,3 +34,14 @@
   object-fit: cover;
   display: block;
 }
+
+/* Business cards and other portrait/irregular artwork must keep their
+   original aspect ratio instead of being cropped into the banner box. */
+.c-banner-image--card {
+  aspect-ratio: auto;
+}
+
+.c-banner-image--card img {
+  height: auto;
+  object-fit: contain;
+}
