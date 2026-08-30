@@ -26,17 +26,6 @@
 
   <section class="o-container o-section" id="about">
     {% include "includes/timeline.html" %}
-
-    {% comment %}The single approved clinic card image, shown at its natural ratio.{% endcomment %}
-    <div class="c-banner-single" style="margin-top: var(--space-8);">
-      <div class="c-banner-image c-banner-image--natural">
-        <img
-          src="{% static 'img/clinic-banner.jpg' %}"
-          alt="بنر تبلیغاتی کلینیک فیزیوتراپی مرکزی فردیس — خدمات و اطلاعات تماس"
-          width="453" height="307"
-          loading="lazy">
-      </div>
-    </div>
   </section>
 
   {% if gallery_images %}
@@ -45,6 +34,19 @@
     {% include "includes/gallery.html" %}
   </section>
   {% endif %}
+
+  <section class="o-container o-section c-clinic-card-section" id="clinic-card">
+    <div class="c-clinic-card">
+      <div class="c-clinic-card__glow" aria-hidden="true"></div>
+      <div class="c-clinic-card__image">
+        <img
+          src="{% static 'img/clinic-banner.jpg' %}"
+          alt="کارت ویزیت کلینیک فیزیوتراپی مرکزی فردیس"
+          width="453" height="307"
+          loading="lazy">
+      </div>
+    </div>
+  </section>
 
   {% if videos %}
   <section class="o-container o-section" id="video" style="max-width: 800px;">

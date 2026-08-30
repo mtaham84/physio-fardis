@@ -11,17 +11,16 @@
     <p style="max-width: 60ch; margin-top: var(--space-3);">{{ site_settings.tagline }}</p>
   </section>
 
-  {% comment %}
-    Approved clinic card image supplied directly by the client. It keeps its
-    real aspect ratio so the artwork is not cropped or stretched.
-  {% endcomment %}
-  <section class="o-container" style="padding-block: var(--space-6);">
-    <div class="c-banner-image c-banner-image--natural">
-      <img
-        src="{% static 'img/clinic-banner.jpg' %}"
-        alt="بنر تبلیغاتی کلینیک فیزیوتراپی مرکزی فردیس — خدمات و اطلاعات تماس"
-        width="453" height="307"
-        loading="lazy">
+  <section class="o-container o-section c-clinic-card-section" aria-label="کارت ویزیت کلینیک">
+    <div class="c-clinic-card">
+      <div class="c-clinic-card__glow" aria-hidden="true"></div>
+      <div class="c-clinic-card__image">
+        <img
+          src="{% static 'img/clinic-banner.jpg' %}"
+          alt="کارت ویزیت کلینیک فیزیوتراپی مرکزی فردیس"
+          width="453" height="307"
+          loading="lazy">
+      </div>
     </div>
   </section>
 

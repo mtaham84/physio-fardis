@@ -4,6 +4,8 @@ __pycache__/
 db.sqlite3
 /media/
 /staticfiles/
+# Generated bundle; rebuild with `python manage.py build_assets` before collectstatic.
+/static/css/main.min.css
 .env
 .venv/
 venv/

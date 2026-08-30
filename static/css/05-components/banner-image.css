@@ -37,17 +37,42 @@
 
 /* Business cards and other portrait/irregular artwork must keep their
    original aspect ratio instead of being cropped into the banner box. */
-.c-banner-image--card,
-.c-banner-image--natural {
-  width: 100%;
-  max-width: 900px;
-  grid-column: 1 / -1;
-  aspect-ratio: auto;
+.c-clinic-card-section {
+  display: flex;
+  justify-content: center;
 }
 
-.c-banner-image--card img,
-.c-banner-image--natural img {
+.c-clinic-card {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 900px);
+  padding: clamp(0.65rem, 2vw, 1rem);
+  border: 1px solid rgba(255, 211, 39, 0.55);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, #fffdf0 0%, #fff7b8 48%, #ffe04a 100%);
+  box-shadow: 0 18px 45px rgba(28, 36, 112, 0.18), 0 4px 14px rgba(28, 36, 112, 0.1);
+}
+
+.c-clinic-card__glow {
+  position: absolute;
+  z-index: -1;
+  inset: 12% 18%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  filter: blur(28px);
+}
+
+.c-clinic-card__image {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(28, 36, 112, 0.18);
+  border-radius: calc(var(--radius-lg) - 0.25rem);
+  background: #fff;
+}
+
+.c-clinic-card__image img {
+  display: block;
+  width: 100%;
   max-width: 100%;
   height: auto;
-  object-fit: contain;
 }
