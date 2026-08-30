@@ -27,19 +27,13 @@
   <section class="o-container o-section" id="about">
     {% include "includes/timeline.html" %}
 
-    {% comment %}
-      Two client-supplied promotional images — the full banner and a
-      compact business-card crop of the same design. Both framed as
-      bordered cards, both using the shared responsive aspect-ratio box
-      so neither ever looks stretched on a phone; side by side once
-      there's room (tablet+), stacked on mobile.
-    {% endcomment %}
-    <div class="o-grid" style="margin-top: var(--space-8);">
-  <div class="c-banner-image" style="width: 100%;">
+    {% comment %}The single approved clinic card image, shown at its natural ratio.{% endcomment %}
+    <div style="margin-top: var(--space-8);">
+  <div class="c-banner-image c-banner-image--natural">
     <img
       src="{% static 'img/clinic-banner.jpg' %}"
       alt="بنر تبلیغاتی کلینیک فیزیوتراپی مرکزی فردیس — خدمات و اطلاعات تماس"
-      width="1280" height="722"
+      width="453" height="307"
       loading="lazy"
       style="width: 100%; height: auto;">
   </div>

@@ -903,6 +903,16 @@ textarea:focus-visible,
   object-fit: cover;
   display: block;
 }
+.c-banner-image--card,
+.c-banner-image--natural {
+  aspect-ratio: auto;
+}
+.c-banner-image--card img,
+.c-banner-image--natural img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
 /* 06-utilities/utilities.css */
 .u-visually-hidden {
   position: absolute;

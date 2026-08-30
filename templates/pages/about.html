@@ -12,17 +12,15 @@
   </section>
 
   {% comment %}
-    Promotional clinic banner — supplied directly by the client. Framed as
-    a bordered, rounded card so it reads as a piece of content rather than
-    a stray floating image; sized to its real aspect ratio (1280x722) so
-    there's no layout shift while it loads.
+    Approved clinic card image supplied directly by the client. It keeps its
+    real aspect ratio so the artwork is not cropped or stretched.
   {% endcomment %}
   <section class="o-container" style="padding-block: var(--space-6);">
-    <div class="c-banner-image">
+    <div class="c-banner-image c-banner-image--natural">
       <img
         src="{% static 'img/clinic-banner.jpg' %}"
         alt="بنر تبلیغاتی کلینیک فیزیوتراپی مرکزی فردیس — خدمات و اطلاعات تماس"
-        width="1280" height="722"
+        width="453" height="307"
         loading="lazy">
     </div>
   </section>
