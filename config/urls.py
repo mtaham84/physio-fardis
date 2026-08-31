@@ -5,7 +5,7 @@ from django.contrib.sitemaps.views import sitemap as django_sitemap
 from django.urls import include, path
 
 from apps.core.sitemaps import StaticViewSitemap
-from apps.core.views import healthz, robots_txt
+from apps.core.views import favicon, healthz, robots_txt
 
 admin_path = getattr(settings, "ADMIN_URL_PATH", "admin/")
 
@@ -22,6 +22,7 @@ urlpatterns = [
     path(admin_path, admin.site.urls),
     path("sitemap.xml", sitemap_view, name="sitemap"),
     path("robots.txt", robots_txt, name="robots_txt"),
+    path("favicon.ico", favicon, name="favicon"),
     # Not under /admin/ and not behind the redirect middleware — Nginx
     # (deploy/nginx.conf) and any external uptime monitor hit this path
     # directly, so it needs to stay stable and unauthenticated.

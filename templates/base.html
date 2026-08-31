@@ -6,16 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo_meta object=seo_object %}
 
-  {% if site_settings.favicon %}
-    {# The timestamp busts browser/CDN favicon caches after an admin upload. #}
-    <link rel="icon" href="{{ site_settings.favicon.url }}?v={{ site_settings.updated_at|date:'U' }}">
-    <link rel="shortcut icon" href="{{ site_settings.favicon.url }}?v={{ site_settings.updated_at|date:'U' }}">
-  {% elif site_settings.logo %}
-    <link rel="icon" href="{{ site_settings.logo.url }}?v={{ site_settings.updated_at|date:'U' }}">
+  {% if site_settings.logo %}
+    <link rel="icon" href="{{ site_settings.logo.url }}">
+    <link rel="shortcut icon" href="{{ site_settings.logo.url }}">
+  {% elif site_settings.favicon %}
+    <link rel="icon" href="{{ site_settings.favicon.url }}">
+    <link rel="shortcut icon" href="{{ site_settings.favicon.url }}">
   {% endif %}
-  {# Always keep a same-origin fallback so the tab has an icon even before a branding upload. #}
-  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
-  <link rel="apple-touch-icon" href="{% static 'img/favicon.svg' %}">
 
   {# Preload only the LCP element per Phase 0 §18 — never preload more than one image #}
   {% if hero and hero.background_image %}

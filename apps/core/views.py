@@ -18,7 +18,7 @@ templates/static, so a broken template can't falsely fail a health check.
 from django.conf import settings
 from django.db import connection
 from django.db.utils import OperationalError
-from django.http import HttpResponse, JsonResponse
+from django.http import FileResponse, HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
 
@@ -40,6 +40,33 @@ def robots_txt(request):
         f"Sitemap: {sitemap_url}",
     ]
     return HttpResponse("\n".join(lines), content_type="text/plain")
+
+
+def favicon(request):
+    """Serve the admin-uploaded favicon, falling back to the uploaded logo."""
+    from .models import SiteSettings
+
+    site_settings = SiteSettings.objects.first()
+    image = None
+    if site_settings:
+        # The clinic logo is the requested public brand mark; use it first
+        # so /favicon.ico and the browser tab match the header logo.
+        image = site_settings.logo or site_settings.favicon
+    if not image:
+        return HttpResponse(status=404)
+
+    content_type = "image/png"
+    name = image.name.lower()
+    if name.endswith((".jpg", ".jpeg")):
+        content_type = "image/jpeg"
+    elif name.endswith(".webp"):
+        content_type = "image/webp"
+    elif name.endswith(".gif"):
+        content_type = "image/gif"
+
+    response = FileResponse(image.open("rb"), content_type=content_type)
+    response["Cache-Control"] = "public, max-age=3600"
+    return response
 
 
 def handler404(request, exception=None):
