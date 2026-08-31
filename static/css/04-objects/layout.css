@@ -67,3 +67,30 @@
   align-items: center;
   gap: var(--space-3);
 }
+
+.c-local-seo-intro__inner {
+  max-width: 820px;
+  margin-inline: auto;
+  padding: clamp(var(--space-5), 4vw, var(--space-8));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-surface), var(--color-primary-tint));
+  text-align: center;
+}
+
+.c-local-seo-intro__inner h2 {
+  margin-block: var(--space-2) var(--space-4);
+}
+
+.c-local-seo-intro__inner p {
+  max-width: 70ch;
+  margin-inline: auto;
+}
+
+.c-local-seo-intro__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
