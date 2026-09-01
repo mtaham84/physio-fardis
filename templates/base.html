@@ -6,12 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo_meta object=seo_object %}
 
-  {% if site_settings.logo %}
-    <link rel="icon" href="{{ site_settings.logo.url }}">
-    <link rel="shortcut icon" href="{{ site_settings.logo.url }}">
-  {% elif site_settings.favicon %}
+  {% if site_settings.favicon %}
     <link rel="icon" href="{{ site_settings.favicon.url }}">
     <link rel="shortcut icon" href="{{ site_settings.favicon.url }}">
+  {% elif site_settings.logo %}
+    <link rel="icon" href="{{ site_settings.logo.url }}">
+    <link rel="shortcut icon" href="{{ site_settings.logo.url }}">
   {% endif %}
 
   {# Preload only the LCP element per Phase 0 §18 — never preload more than one image #}

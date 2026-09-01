@@ -49,9 +49,10 @@ def favicon(request):
     site_settings = SiteSettings.objects.first()
     image = None
     if site_settings:
-        # The clinic logo is the requested public brand mark; use it first
-        # so /favicon.ico and the browser tab match the header logo.
-        image = site_settings.logo or site_settings.favicon
+        # Prefer the dedicated favicon field. It should contain a square
+        # version of the clinic logo; fall back to the header logo only when
+        # no dedicated favicon has been uploaded.
+        image = site_settings.favicon or site_settings.logo
     if not image:
         return HttpResponse(status=404)
 
