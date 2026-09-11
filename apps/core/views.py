@@ -20,6 +20,7 @@ from django.db import connection
 from django.db.utils import OperationalError
 from django.http import FileResponse, HttpResponse, JsonResponse
 from django.shortcuts import render
+from django.contrib.staticfiles import finders
 from django.urls import reverse
 
 
@@ -43,7 +44,7 @@ def robots_txt(request):
 
 
 def favicon(request):
-    """Serve the admin-uploaded favicon, falling back to the uploaded logo."""
+    """Serve a stable favicon URL, preferring the admin-managed branding."""
     from .models import SiteSettings
 
     site_settings = SiteSettings.objects.first()
@@ -53,8 +54,17 @@ def favicon(request):
         # version of the clinic logo; fall back to the header logo only when
         # no dedicated favicon has been uploaded.
         image = site_settings.favicon or site_settings.logo
+
+    # A database upload is optional. Keep /favicon.ico valid on a fresh
+    # install too, so browsers and Googlebot never receive a 404 just because
+    # branding has not been entered in the admin yet.
     if not image:
-        return HttpResponse(status=404)
+        fallback = finders.find("img/favicon.png")
+        if not fallback:
+            return HttpResponse(status=404)
+        response = FileResponse(open(fallback, "rb"), content_type="image/png")
+        response["Cache-Control"] = "public, max-age=3600"
+        return response
 
     content_type = "image/png"
     name = image.name.lower()
