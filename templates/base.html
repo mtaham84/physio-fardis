@@ -6,8 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo_meta object=seo_object %}
 
-  {# Keep one stable, crawlable URL. The view prefers the admin favicon/logo
-     and falls back to the bundled 192x192 PNG when neither is available. #}
+ 
   <link rel="icon" href="{% url 'favicon' %}" type="image/png">
   <link rel="shortcut icon" href="{% url 'favicon' %}" type="image/png">
   <link rel="apple-touch-icon" href="{% static 'img/favicon.png' %}">
