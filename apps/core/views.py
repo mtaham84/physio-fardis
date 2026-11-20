@@ -66,16 +66,28 @@ def favicon(request):
         response["Cache-Control"] = "public, max-age=3600"
         return response
 
+    try:
+        file_handle = image.open("rb")
+    except OSError:
+        fallback = finders.find("img/favicon.png")
+        if not fallback:
+            return HttpResponse(status=404)
+        response = FileResponse(open(fallback, "rb"), content_type="image/png")
+        response["Cache-Control"] = "public, max-age=3600"
+        return response
+
     content_type = "image/png"
     name = image.name.lower()
-    if name.endswith((".jpg", ".jpeg")):
+    if name.endswith(".ico"):
+        content_type = "image/x-icon"
+    elif name.endswith((".jpg", ".jpeg")):
         content_type = "image/jpeg"
     elif name.endswith(".webp"):
         content_type = "image/webp"
     elif name.endswith(".gif"):
         content_type = "image/gif"
 
-    response = FileResponse(image.open("rb"), content_type=content_type)
+    response = FileResponse(file_handle, content_type=content_type)
     response["Cache-Control"] = "public, max-age=3600"
     return response
 

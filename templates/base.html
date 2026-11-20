@@ -5,10 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo_meta object=seo_object %}
-
  
-  <link rel="icon" href="{% url 'favicon' %}" type="image/png">
-  <link rel="shortcut icon" href="{% url 'favicon' %}" type="image/png">
+  <link rel="icon" href="{% url 'favicon_png' %}?v={{ site_settings.updated_at|date:'U'|default:'2' }}" type="image/png" sizes="192x192">
+  <link rel="icon" href="{% url 'favicon' %}?v={{ site_settings.updated_at|date:'U'|default:'2' }}" type="image/png" sizes="96x96">
+  <link rel="shortcut icon" href="{% url 'favicon' %}?v={{ site_settings.updated_at|date:'U'|default:'2' }}" type="image/png">
   <link rel="apple-touch-icon" href="{% static 'img/favicon.png' %}">
 
   {# Preload only the LCP element per Phase 0 §18 — never preload more than one image #}

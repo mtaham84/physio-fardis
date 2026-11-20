@@ -23,6 +23,7 @@ urlpatterns = [
     path("sitemap.xml", sitemap_view, name="sitemap"),
     path("robots.txt", robots_txt, name="robots_txt"),
     path("favicon.ico", favicon, name="favicon"),
+    path("favicon.png", favicon, name="favicon_png"),
     # Not under /admin/ and not behind the redirect middleware — Nginx
     # (deploy/nginx.conf) and any external uptime monitor hit this path
     # directly, so it needs to stay stable and unauthenticated.
