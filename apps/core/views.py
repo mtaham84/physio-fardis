@@ -47,6 +47,13 @@ def favicon(request):
     """Serve a stable favicon URL, preferring the admin-managed branding."""
     from .models import SiteSettings
 
+    if request.path.endswith(".ico"):
+        ico_path = finders.find("img/favicon.ico")
+        if ico_path:
+            response = FileResponse(open(ico_path, "rb"), content_type="image/x-icon")
+            response["Cache-Control"] = "public, max-age=86400"
+            return response
+
     site_settings = SiteSettings.objects.first()
     image = None
     if site_settings:
@@ -63,7 +70,7 @@ def favicon(request):
         if not fallback:
             return HttpResponse(status=404)
         response = FileResponse(open(fallback, "rb"), content_type="image/png")
-        response["Cache-Control"] = "public, max-age=3600"
+        response["Cache-Control"] = "public, max-age=86400"
         return response
 
     try:
@@ -73,7 +80,7 @@ def favicon(request):
         if not fallback:
             return HttpResponse(status=404)
         response = FileResponse(open(fallback, "rb"), content_type="image/png")
-        response["Cache-Control"] = "public, max-age=3600"
+        response["Cache-Control"] = "public, max-age=86400"
         return response
 
     content_type = "image/png"
@@ -88,7 +95,7 @@ def favicon(request):
         content_type = "image/gif"
 
     response = FileResponse(file_handle, content_type=content_type)
-    response["Cache-Control"] = "public, max-age=3600"
+    response["Cache-Control"] = "public, max-age=86400"
     return response
 
 

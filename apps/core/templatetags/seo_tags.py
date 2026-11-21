@@ -127,11 +127,18 @@ def schema_local_business(context):
     elif site_settings.default_og_image:
         image = request.build_absolute_uri(site_settings.default_og_image.image.url)
 
+    logo_url = request.build_absolute_uri("/favicon.png")
+    if site_settings.favicon:
+        logo_url = request.build_absolute_uri(site_settings.favicon.url)
+    elif site_settings.logo:
+        logo_url = request.build_absolute_uri(site_settings.logo.url)
+
     data = {
         "@context": "https://schema.org",
         "@type": "MedicalBusiness",
         "name": site_settings.clinic_name,
         "url": request.build_absolute_uri("/"),
+        "logo": logo_url,
         "image": image,
         "telephone": site_settings.phone_primary,
         "email": site_settings.email or None,
