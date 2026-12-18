@@ -97,8 +97,10 @@ def seo_meta(context, object=None):
     if site_settings:
         tags.append(f'<meta property="og:site_name" content="{site_settings.clinic_name}">')
     if og_image_url:
-        tags.append(f'<meta property="og:image" content="{og_image_url}">')
+        og_image_abs = request.build_absolute_uri(og_image_url)
+        tags.append(f'<meta property="og:image" content="{og_image_abs}">')
         tags.append('<meta name="twitter:card" content="summary_large_image">')
+        tags.append(f'<meta name="twitter:image" content="{og_image_abs}">')
     else:
         tags.append('<meta name="twitter:card" content="summary">')
     tags.append(f'<meta name="twitter:title" content="{title}">')
@@ -133,6 +135,16 @@ def schema_local_business(context):
     elif site_settings.logo:
         logo_url = request.build_absolute_uri(site_settings.logo.url)
 
+    address = {
+        "@type": "PostalAddress",
+        "streetAddress": site_settings.address_line,
+        "addressLocality": site_settings.city,
+        "addressRegion": site_settings.region,
+        "postalCode": site_settings.postal_code or None,
+        "addressCountry": site_settings.country,
+    }
+    address = {k: v for k, v in address.items() if v is not None}
+
     data = {
         "@context": "https://schema.org",
         "@type": "MedicalBusiness",
@@ -142,14 +154,7 @@ def schema_local_business(context):
         "image": image,
         "telephone": site_settings.phone_primary,
         "email": site_settings.email or None,
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": site_settings.address_line,
-            "addressLocality": site_settings.city,
-            "addressRegion": site_settings.region,
-            "postalCode": site_settings.postal_code or None,
-            "addressCountry": site_settings.country,
-        },
+        "address": address,
         "geo": {
             "@type": "GeoCoordinates",
             "latitude": str(site_settings.latitude) if site_settings.latitude else None,
