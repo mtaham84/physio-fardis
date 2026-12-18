@@ -24,7 +24,8 @@ def _direct_map_url(url):
         if place_id:
             return f"https://balad.ir/p/{place_id}"
     if "neshan.org" in parsed.netloc and "/maps/iframe/places/" in parsed.path:
-        return url.replace("/maps/iframe/places/", "/maps/places/", 1)
+        clean_url = url.split("#", 1)[0]
+        return clean_url.replace("/maps/iframe/places/", "/maps/places/", 1)
     return url
 
 
