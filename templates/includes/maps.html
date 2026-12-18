@@ -16,7 +16,7 @@ or swapped for a different second provider — it's just not rendered here.
 <div class="c-maps">
   {% if site_settings.neshan_map_embed_url %}
   <div class="c-maps__item">
-    <iframe src="{{ site_settings.neshan_map_embed_url }}" height="{{ height|default:220 }}" style="border:0;" loading="lazy" title="نقشه محل کلینیک"></iframe>
+    <iframe src="{{ site_settings.neshan_map_embed_url }}" height="{{ height|default:220 }}" style="border:0;" allowfullscreen loading="lazy" title="نقشه محل کلینیک"></iframe>
   </div>
   {% endif %}
   {% if neshan_map_url or balad_map_url %}
