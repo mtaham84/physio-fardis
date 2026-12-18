@@ -9,13 +9,33 @@ SiteSettings/IntegrationSettings lookups show up in profiling later,
 this is the one place to add caching (e.g. cache.get_or_set), not
 per-view.
 """
+from urllib.parse import parse_qs, urlparse
+
 from .models import BookingPlatformLink, IntegrationSettings, NavigationItem, SiteSettings, SocialLink
+
+
+def _direct_map_url(url):
+    """Convert Balad/Neshan embed URLs into direct shareable place links."""
+    if not url:
+        return ""
+    parsed = urlparse(url)
+    if "balad.ir" in parsed.netloc and parsed.path.rstrip("/") == "/embed":
+        place_id = parse_qs(parsed.query).get("p", [""])[0]
+        if place_id:
+            return f"https://balad.ir/p/{place_id}"
+    if "neshan.org" in parsed.netloc and "/maps/iframe/places/" in parsed.path:
+        return url.replace("/maps/iframe/places/", "/maps/places/", 1)
+    return url
 
 
 def global_context(request):
     site_settings = SiteSettings.objects.first()
+    balad_url = _direct_map_url(site_settings.google_maps_embed_url) if site_settings else ""
+    neshan_url = _direct_map_url(site_settings.neshan_map_embed_url) if site_settings else ""
     return {
         "site_settings": site_settings,
+        "balad_map_url": balad_url,
+        "neshan_map_url": neshan_url,
         "nav_items": NavigationItem.objects.filter(is_active=True).order_by("order"),
         "social_links": SocialLink.objects.filter(is_active=True).order_by("order"),
         "booking_links": BookingPlatformLink.objects.filter(is_active=True).order_by("order"),

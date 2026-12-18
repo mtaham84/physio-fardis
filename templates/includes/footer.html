@@ -52,8 +52,15 @@
 
   <div class="o-container c-footer__bottom">
     <span>© {% now "Y" %} {{ site_settings.clinic_name }}. تمامی حقوق محفوظ است.</span>
-    {% if site_settings.google_maps_embed_url %}
-      <a href="{{ site_settings.google_maps_embed_url }}" target="_blank" rel="noopener">مسیر رسیدن روی نقشه</a>
+    {% if neshan_map_url or balad_map_url %}
+      <div class="c-footer__map-links">
+        {% if neshan_map_url %}
+          <a href="{{ neshan_map_url }}" target="_blank" rel="noopener">مسیریابی در نشان</a>
+        {% endif %}
+        {% if balad_map_url %}
+          <a href="{{ balad_map_url }}" target="_blank" rel="noopener">مسیریابی در بلد</a>
+        {% endif %}
+      </div>
     {% endif %}
   </div>
 </footer>

@@ -12,10 +12,22 @@ google_maps_embed_url field still exists on SiteSettings (nothing
 deleted, no migration involved) in case Balad is worth revisiting later
 or swapped for a different second provider — it's just not rendered here.
 {% endcomment %}
-{% if site_settings.neshan_map_embed_url %}
+{% if site_settings.neshan_map_embed_url or neshan_map_url or balad_map_url %}
 <div class="c-maps">
+  {% if site_settings.neshan_map_embed_url %}
   <div class="c-maps__item">
     <iframe src="{{ site_settings.neshan_map_embed_url }}" height="{{ height|default:220 }}" style="border:0;" loading="lazy" title="نقشه محل کلینیک"></iframe>
   </div>
+  {% endif %}
+  {% if neshan_map_url or balad_map_url %}
+  <div class="c-maps__links">
+    {% if neshan_map_url %}
+      <a href="{{ neshan_map_url }}" target="_blank" rel="noopener" class="c-maps__link">مسیریابی در نشان</a>
+    {% endif %}
+    {% if balad_map_url %}
+      <a href="{{ balad_map_url }}" target="_blank" rel="noopener" class="c-maps__link">مسیریابی در بلد</a>
+    {% endif %}
+  </div>
+  {% endif %}
 </div>
 {% endif %}
