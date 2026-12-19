@@ -52,14 +52,26 @@
   {% endif %}
 
   <section class="o-container o-section c-clinic-card-section" id="clinic-card">
-    <div class="c-clinic-card">
-      <div class="c-clinic-card__glow" aria-hidden="true"></div>
-      <div class="c-clinic-card__image">
-        <img
-          src="{% static 'img/clinic-banner.jpg' %}"
-          alt="کارت ویزیت کلینیک فیزیوتراپی مرکزی فردیس"
-          width="453" height="307"
-          loading="lazy">
+    <div class="c-clinic-showcase">
+      <div class="c-clinic-card">
+        <div class="c-clinic-card__glow" aria-hidden="true"></div>
+        <div class="c-clinic-card__image">
+          <img
+            src="{% static 'img/clinic-banner.jpg' %}"
+            alt="کارت ویزیت کلینیک فیزیوتراپی مرکزی فردیس"
+            width="1024" height="683"
+            loading="lazy">
+        </div>
+      </div>
+      <div class="c-clinic-card c-clinic-card--portrait">
+        <div class="c-clinic-card__glow" aria-hidden="true"></div>
+        <div class="c-clinic-card__image">
+          <img
+            src="{% static 'img/clinic-poster-vertical.jpg' %}"
+            alt="پوستر معرفی خدمات کلینیک فیزیوتراپی مرکزی فردیس"
+            width="682" height="1024"
+            loading="lazy">
+        </div>
       </div>
     </div>
   </section>

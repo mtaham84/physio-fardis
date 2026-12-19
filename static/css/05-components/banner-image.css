@@ -35,22 +35,42 @@
   display: block;
 }
 
-/* Business cards and other portrait/irregular artwork must keep their
+/* Business cards and vertical promotional posters must keep their
    original aspect ratio instead of being cropped into the banner box. */
 .c-clinic-card-section {
   display: flex;
   justify-content: center;
 }
 
+.c-clinic-showcase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  width: min(100%, 1060px);
+  align-items: center;
+  justify-items: center;
+}
+
+@media (min-width: 768px) {
+  .c-clinic-showcase {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
 .c-clinic-card {
   position: relative;
   isolation: isolate;
-  width: min(100%, 900px);
-  padding: clamp(0.65rem, 2vw, 1rem);
-  border: 1px solid rgba(255, 211, 39, 0.55);
+  width: 100%;
+  padding: clamp(0.5rem, 1.5vw, 0.85rem);
+  border: 1px solid rgba(15, 76, 156, 0.2);
   border-radius: var(--radius-lg);
-  background: linear-gradient(145deg, #fffdf0 0%, #fff7b8 48%, #ffe04a 100%);
-  box-shadow: 0 18px 45px rgba(28, 36, 112, 0.18), 0 4px 14px rgba(28, 36, 112, 0.1);
+  background: linear-gradient(145deg, #f4f9ff 0%, #ffffff 50%, #e6f2ff 100%);
+  box-shadow: 0 18px 45px rgba(13, 42, 110, 0.14), 0 4px 14px rgba(13, 42, 110, 0.08);
+}
+
+.c-clinic-card--portrait {
+  max-width: 420px;
 }
 
 .c-clinic-card__glow {
@@ -58,14 +78,14 @@
   z-index: -1;
   inset: 12% 18%;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(14, 165, 233, 0.12);
   filter: blur(28px);
 }
 
 .c-clinic-card__image {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(28, 36, 112, 0.18);
+  border: 1px solid rgba(15, 76, 156, 0.14);
   border-radius: calc(var(--radius-lg) - 0.25rem);
   background: #fff;
 }
